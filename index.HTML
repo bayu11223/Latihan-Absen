@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Input Data Guru</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 400px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 12px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    .message {
+      margin-top: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Form Input Guru</h2>
+
+  <form id="guruForm">
+    <input type="text" id="nbm" placeholder="NBM" required />
+    <input type="text" id="nama" placeholder="Nama" required />
+    <input type="date" id="tanggal_lahir" required />
+    <input type="text" id="tempat_lahir" placeholder="Tempat Lahir" required />
+
+    <select id="jenis_kelamin" required>
+      <option value="">-- Pilih Jenis Kelamin --</option>
+      <option value="Laki-laki">Laki-laki</option>
+      <option value="Perempuan">Perempuan</option>
+    </select>
+
+    <textarea id="alamat" placeholder="Alamat" required></textarea>
+    <input type="text" id="no_hp" placeholder="No HP" required />
+
+    <button type="submit">Simpan Data</button>
+  </form>
+
+  <div class="message" id="message"></div>
+</div>
+
+<script>
+  const supabaseUrl = "https://jepvhzidknkmjvaarmzq.supabase.co";
+  const supabaseKey = "sb_publishable_Y8yAYswdJ_OdRqJbTOlYoA_9QjIDzND";
+
+  const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+  const form = document.getElementById("guruForm");
+  const message = document.getElementById("message");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const data = {
+      NBM: document.getElementById("nbm").value,
+      Nama: document.getElementById("nama").value,
+      Tanggal_Lahir: document.getElementById("tanggal_lahir").value,
+      Tempat_lahir: document.getElementById("tempat_lahir").value,
+      Jenis_Kelamin: document.getElementById("jenis_kelamin").value,
+      Alamat: document.getElementById("alamat").value,
+      No_hp: document.getElementById("no_hp").value
+    };
+
+    const { error } = await supabase
+      .from("Guru")
+      .insert([data]);
+
+    if (error) {
+      message.style.color = "red";
+      message.innerText = "Gagal menyimpan data!";
+      console.error(error);
+    } else {
+      message.style.color = "green";
+      message.innerText = "Data berhasil disimpan!";
+      form.reset();
+    }
+  });
+</script>
+
+</body>
+</html>
